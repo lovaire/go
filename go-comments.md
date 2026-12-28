@@ -5,30 +5,27 @@ group: "Go"
 sorts: 1
 terms: "programing"
 owner: your name
-description: "Penjelasan komentar pada bahasa Go, mulai dari komentar satu baris, multi baris, doc comment, sampai directive"
+description: "Cara menulis komentar di Go"
 ---
 
 ## General
 
-Komentar adalah teks di dalam kode sumber yang tidak dijalankan sebagai instruksi program. Komentar dipakai untuk menjelaskan maksud kode, mencatat alasan sebuah keputusan, atau menonaktifkan baris kode sementara saat pengujian.
+Komentar itu tulisan di dalam kode yang dilewati saat program dijalankan. Jadi mau ditulis sepanjang apa pun, hasil programnya tetap sama. Biasanya dipakai buat kasih penjelasan supaya kodenya gampang dibaca lagi nanti, baik oleh kita sendiri maupun orang lain.
 
-Go memiliki dua bentuk komentar. Komentar satu baris diawali `//` dan berakhir di ujung baris. Komentar umum diawali `/*` dan ditutup `*/`, sehingga bisa mencakup beberapa baris.
+Go punya dua cara menulis komentar. Kalau cuma satu baris, pakai `//`. Semua tulisan setelah tanda itu sampai ujung baris tidak akan dijalankan. Kalau penjelasannya panjang, bisa pakai `/*` di awal dan `*/` di akhir.
 
-Komentar di Go juga punya fungsi lebih dari sekadar catatan. Komentar yang ditulis tepat di atas deklarasi package, fungsi, tipe, variabel, atau konstanta dibaca oleh `go doc` sebagai dokumentasi.
+Komentar juga sering dipakai waktu mencoba kode. Baris yang belum mau dijalankan tinggal diberi `//` di depannya, jadi tidak perlu dihapus.
 
 ## Attribute
 
-- **`//`**: Komentar satu baris.
-- **`/* */`**: Komentar yang dapat mencakup beberapa baris.
-- **Doc comment**: Komentar tepat di atas deklarasi, tanpa baris kosong di antaranya.
-- **`//go:`**: Awalan directive untuk toolchain Go, ditulis tanpa spasi setelah `//`.
-- **`Deprecated:`**: Awalan paragraf dalam doc comment untuk menandai bagian yang tidak lagi disarankan.
+- `//` untuk komentar satu baris
+- `/* */` untuk komentar lebih dari satu baris
 
 ## Example
 
 ### code snipet 1
 
-Komentar satu baris.
+Contoh dari W3Schools, komentar di ujung baris kode.
 
 ```go
 package main
@@ -36,14 +33,13 @@ package main
 import "fmt"
 
 func main() {
-	// Menampilkan sapaan ke layar
-	fmt.Println("Hello World!")
+	fmt.Println("Hello World!") // This is a comment
 }
 ```
 
 ### code snipet 2
 
-Komentar multi baris.
+Komentar ditaruh di atas kode.
 
 ```go
 package main
@@ -51,16 +47,14 @@ package main
 import "fmt"
 
 func main() {
-	/* Kode di bawah ini menampilkan
-	   sapaan ke layar sebagai contoh
-	   penggunaan komentar multi baris */
-	fmt.Println("Belajar Go")
+	// menampilkan nama kampus
+	fmt.Println("Kampus Merdeka")
 }
 ```
 
 ### code snipet 3
 
-Komentar di akhir baris dan komentar untuk menonaktifkan kode.
+Komentar lebih dari satu baris.
 
 ```go
 package main
@@ -68,76 +62,70 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Println("Baris ini dijalankan") // komentar di akhir baris
-	// fmt.Println("Baris ini tidak dijalankan")
+	/* Program ini cuma menampilkan
+	   ucapan selamat datang
+	   ke layar */
+	fmt.Println("Selamat datang")
 }
 ```
 
 ### code snipet 4
 
-Doc comment yang dapat dibaca oleh `go doc`.
+Mematikan satu baris kode dengan komentar.
 
 ```go
 package main
 
 import "fmt"
 
-// Tambah mengembalikan hasil penjumlahan a dan b.
-func Tambah(a, b int) int {
-	return a + b
-}
-
 func main() {
-	fmt.Println(Tambah(3, 4)) // 7
+	fmt.Println("Baris ini muncul")
+	// fmt.Println("Baris ini tidak muncul")
 }
 ```
 
 ### code snipet 5
 
-Komentar sebagai build constraint. File ini tidak ikut dikompilasi jika build memakai `-tags production`.
+Komentar untuk menjelaskan fungsi.
 
 ```go
-//go:build !production
-
 package main
 
 import "fmt"
 
+// tambah menjumlahkan dua angka
+func tambah(a, b int) int {
+	return a + b
+}
+
 func main() {
-	fmt.Println("Mode non-production")
+	fmt.Println(tambah(3, 4)) // 7
 }
 ```
 
 ## Security and Privacy
 
-- Jangan menulis password, token, API key, atau data pribadi di komentar. Isinya tetap terbaca oleh siapa pun yang memiliki akses ke repository.
-- Menghapus rahasia dari komentar pada commit terbaru tidak menghapusnya dari riwayat Git. Rahasia yang telanjur masuk perlu diganti.
-- Hindari mencatat detail celah keamanan yang belum diperbaiki di kode yang bersifat publik.
+Halaman W3Schools tidak membahas keamanan komentar. Yang perlu diingat, komentar tetap bisa dibaca siapa saja yang membuka file kodenya. Jadi jangan menaruh password, token, atau data pribadi di situ.
 
 ## Technical Summary
 
-Komentar tidak menghasilkan instruksi program, sehingga tidak memengaruhi performa saat dijalankan. Pengecualiannya adalah directive seperti `//go:build` dan `//go:embed`, yang memengaruhi proses build. Komentar umum tidak bisa ditulis bersarang karena komentar berakhir pada `*/` pertama yang ditemukan.
+Komentar diabaikan oleh compiler, jadi tidak membuat program lebih lambat. Untuk catatan pendek biasanya dipakai `//`, sedangkan `/* */` untuk catatan yang panjang.
 
 ## Spesifications
 
-- Komentar tidak dapat dimulai di dalam literal string, literal rune, atau komentar lain.
-- Komentar umum tanpa baris baru diperlakukan seperti spasi.
-- Komentar lainnya diperlakukan seperti baris baru.
-- Doc comment lazimnya diawali nama elemen yang dijelaskan.
+- Komentar `//` selesai di akhir baris
+- Komentar `/* */` selesai saat bertemu `*/` yang pertama
+- Komentar tidak bisa dimulai dari dalam string
 
 ## Compability
 
-| Teknologi | Kompatibilitas | Keterangan |
-| --- | --- | --- |
-| `go doc` dan pkg.go.dev | Didukung | Membaca doc comment sebagai dokumentasi |
-| `gofmt` | Didukung | Merapikan format doc comment sejak Go 1.19 |
-| `//go:build` | Go 1.17 ke atas | Menggantikan format lama `// +build` |
-| C, Java, JavaScript | Sintaks serupa | Sama-sama memakai `//` dan `/* */` |
-| Python | Berbeda | Python memakai `#` |
+| Teknologi | Keterangan |
+| --- | --- |
+| Java, C, JavaScript | Tanda komentarnya sama, `//` dan `/* */` |
+| Python | Berbeda, Python memakai `#` |
+| HTML | Berbeda, HTML memakai `<!-- -->` |
 
 ## Reference
 
-- MITRE. (n.d.). *CWE-615: Inclusion of sensitive information in source code comments*. https://cwe.mitre.org/data/definitions/615.html
-- The Go Authors. (n.d.). *Go doc comments*. https://go.dev/doc/comment
 - The Go Authors. (2026). *The Go programming language specification*. https://go.dev/ref/spec
 - W3Schools. (n.d.). *Go comments*. https://www.w3schools.com/go/go_comments.php
