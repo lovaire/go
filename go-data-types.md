@@ -5,38 +5,32 @@ group: "Go"
 sorts: 5
 terms: "programing"
 owner: your name
-description: "Penjelasan tipe data dasar pada bahasa Go, meliputi boolean, numerik, dan string"
+description: "Mengenal tipe data dasar di Go"
 ---
 
 ## General
 
-Tipe data menentukan jenis nilai yang bisa disimpan, ukuran memorinya, dan operasi yang boleh dilakukan. Go bersifat statically typed, sehingga tipe sebuah variabel tidak dapat berubah setelah ditentukan.
+Tipe data menentukan jenis dan ukuran nilai yang bisa disimpan oleh variabel. Di Go tipe ini sifatnya tetap. Sekali variabel dibuat sebagai `int`, seterusnya cuma bisa diisi angka bulat.
 
-Tipe dasar di Go terbagi menjadi tiga kelompok, yaitu boolean, numerik, dan string. Tipe numerik mencakup integer, floating-point, dan complex.
+Tipe dasarnya ada tiga kelompok. `bool` untuk nilai `true` atau `false`, numerik untuk angka, dan `string` untuk teks. Kelompok angka masih dibagi lagi, ada `int` untuk angka bulat dan `float` untuk angka desimal.
 
-Go tidak mengubah tipe variabel secara otomatis. Nilai `int` dan `float64` harus dikonversi secara eksplisit sebelum dihitung bersama.
+Untuk desimal ada `float32` dan `float64`. Bedanya di ukuran, `float64` bisa menampung angka yang lebih besar. Kalau tipenya tidak ditulis, Go otomatis memakai `float64`.
 
 ## Attribute
 
-| Tipe | Ukuran | Keterangan |
+| Tipe | Isi | Contoh |
 | --- | --- | --- |
-| `bool` | - | Bernilai `true` atau `false` |
-| `int`, `uint` | 32 atau 64 bit | Mengikuti platform |
-| `int8`, `uint8` | 8 bit | -128 sampai 127, atau 0 sampai 255 |
-| `int16`, `uint16` | 16 bit | Integer 16 bit |
-| `int32`, `uint32` | 32 bit | Integer 32 bit |
-| `int64`, `uint64` | 64 bit | Integer 64 bit |
-| `float32`, `float64` | 32 dan 64 bit | Bilangan desimal IEEE 754 |
-| `complex64`, `complex128` | 64 dan 128 bit | Bilangan kompleks |
-| `string` | - | Rangkaian byte yang tidak dapat diubah |
-| `byte` | 8 bit | Alias `uint8` |
-| `rune` | 32 bit | Alias `int32`, mewakili code point Unicode |
+| `bool` | Benar atau salah | `true` |
+| `int` | Angka bulat | `25` |
+| `uint` | Angka bulat yang tidak negatif | `10` |
+| `float32`, `float64` | Angka desimal | `3.14` |
+| `string` | Teks | `"Halo"` |
 
 ## Example
 
 ### code snipet 1
 
-Boolean.
+Contoh dari W3Schools untuk tipe `float64`.
 
 ```go
 package main
@@ -44,15 +38,14 @@ package main
 import "fmt"
 
 func main() {
-	var aktif bool
-	lulus := 80 >= 75
-	fmt.Println(aktif, lulus) // false true
+	var x float64 = 1.7e+308
+	fmt.Printf("Type: %T, value: %v", x, x)
 }
 ```
 
 ### code snipet 2
 
-Integer dan overflow.
+Beberapa tipe data dalam satu program.
 
 ```go
 package main
@@ -60,15 +53,18 @@ package main
 import "fmt"
 
 func main() {
-	var n int8 = 127
-	n++
-	fmt.Println(n) // -128
+	var nama string = "Sinta"
+	var umur int = 19
+	var tinggi float32 = 158.5
+	var aktif bool = true
+
+	fmt.Println(nama, umur, tinggi, aktif) // Sinta 19 158.5 true
 }
 ```
 
 ### code snipet 3
 
-Presisi floating-point.
+Boolean dari hasil perbandingan.
 
 ```go
 package main
@@ -76,90 +72,76 @@ package main
 import "fmt"
 
 func main() {
-	a, b := 0.1, 0.2
-	fmt.Println(a + b)        // 0.30000000000000004
-	fmt.Println(a+b == 0.3)   // false
-	fmt.Printf("%.2f\n", a+b) // 0.30
+	nilai := 80
+	lulus := nilai >= 75
+	fmt.Println("Lulus:", lulus) // Lulus: true
 }
 ```
 
 ### code snipet 4
 
-Jumlah byte dan karakter pada string.
+Mengecek tipe data.
 
 ```go
 package main
 
-import (
-	"fmt"
-	"unicode/utf8"
-)
+import "fmt"
 
 func main() {
-	teks := "Halo, 世界"
-	fmt.Println(len(teks))                    // 12
-	fmt.Println(utf8.RuneCountInString(teks)) // 8
+	fmt.Printf("%T\n", 10)     // int
+	fmt.Printf("%T\n", 10.5)   // float64
+	fmt.Printf("%T\n", "10")   // string
+	fmt.Printf("%T\n", 10 > 5) // bool
 }
 ```
 
 ### code snipet 5
 
-Konversi tipe.
+Mengubah `int` ke `float64` supaya hasil baginya tidak dibulatkan ke bawah.
 
 ```go
 package main
 
-import (
-	"fmt"
-	"strconv"
-)
+import "fmt"
 
 func main() {
-	desimal := 3.99
-	fmt.Println(int(desimal)) // 3
+	total := 250
+	jumlah := 3
 
-	angka, err := strconv.Atoi("123")
-	if err != nil {
-		fmt.Println("konversi gagal:", err)
-		return
-	}
-	fmt.Println(angka + 1) // 124
+	fmt.Println(total / jumlah) // 83
+	rata := float64(total) / float64(jumlah)
+	fmt.Printf("%.2f\n", rata) // 83.33
 }
 ```
 
 ## Security and Privacy
 
-- Overflow integer saat runtime tidak menimbulkan error. Periksa batas nilai untuk ukuran, jumlah, atau harga yang berasal dari pengguna.
-- Konversi ke tipe yang lebih kecil, misalnya `int64` ke `int32`, dapat memotong nilai tanpa peringatan.
-- Hindari `float64` untuk uang. Simpan dalam satuan terkecil dengan integer atau gunakan library desimal.
-- String tidak dapat diubah, sehingga isinya tidak bisa dihapus secara langsung dari memori. Pertimbangkan hal ini untuk data rahasia.
+Tidak ada pembahasan khusus di W3Schools. Yang perlu diperhatikan adalah batas ukuran angka. Kalau hasil hitungan melewati batas tipe `int`, nilainya bisa jadi salah tanpa muncul error. Ini berbahaya untuk data seperti stok atau saldo.
 
 ## Technical Summary
 
-Konversi memakai bentuk `T(nilai)`. Konversi float ke integer membuang bagian desimal, bukan membulatkan. Perubahan antara string dan angka memakai package `strconv`, karena `string(65)` menghasilkan `"A"`, bukan `"65"`.
-
-Fungsi `len` pada string menghitung byte, bukan karakter. Gunakan `utf8.RuneCountInString` atau `range` untuk memproses code point.
+Go tidak mencampur tipe data secara otomatis. Variabel `int` dan `float64` harus disamakan dulu tipenya sebelum dihitung bersama. Ukuran `int` sendiri mengikuti sistem yang dipakai, bisa 32 atau 64 bit.
 
 ## Spesifications
 
-- Zero value adalah `false` untuk boolean, `0` untuk numerik, dan `""` untuk string.
-- `int` dan `int64` tetap dianggap berbeda walaupun ukurannya sama di platform 64 bit.
-- Literal desimal seperti `3.14` menjadi `float64` jika tipenya tidak ditentukan.
-- Kode sumber Go menggunakan UTF-8.
+| Tipe | Ukuran |
+| --- | --- |
+| `int8` | 8 bit, dari -128 sampai 127 |
+| `int32` | 32 bit |
+| `int64` | 64 bit |
+| `float32` | 32 bit |
+| `float64` | 64 bit |
 
 ## Compability
 
-| Teknologi | Kompatibilitas | Keterangan |
-| --- | --- | --- |
-| JSON | Perlu perhatian | Angka yang dibaca ke tipe `any` menjadi `float64` secara bawaan |
-| JavaScript | Perlu perhatian | Integer di atas 2^53 - 1 dapat kehilangan presisi |
-| PostgreSQL | Didukung lewat driver | `BIGINT` cocok dengan `int64`, `BOOLEAN` dengan `bool` |
-| C melalui cgo | Perlu konversi | Tipe seperti `C.int` tidak identik dengan tipe Go |
-| Platform 32 dan 64 bit | Didukung | Gunakan `int64` bila ukuran harus konsisten |
+| Teknologi | Keterangan |
+| --- | --- |
+| Java | `float64` di Go setara dengan `double` |
+| Python | Tipe tidak perlu ditulis dan bisa berubah |
+| JavaScript | Angka bulat dan desimal biasa sama-sama bertipe `number` |
 
 ## Reference
 
-- MITRE. (n.d.). *CWE-190: Integer overflow or wraparound*. https://cwe.mitre.org/data/definitions/190.html
-- Pike, R. (2013, October 23). *Strings, bytes, runes and characters in Go*. The Go Blog. https://go.dev/blog/strings
 - The Go Authors. (2026). *The Go programming language specification*. https://go.dev/ref/spec
 - W3Schools. (n.d.). *Go data types*. https://www.w3schools.com/go/go_data_types.php
+- W3Schools. (n.d.). *Go float data types*. https://www.w3schools.com/go/go_float_data_type.php
