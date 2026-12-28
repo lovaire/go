@@ -5,30 +5,29 @@ group: "Go"
 sorts: 6
 terms: "programing"
 owner: your name
-description: "Penjelasan array pada bahasa Go, mencakup deklarasi, akses elemen, penyalinan, dan perbandingan"
+description: "Cara menyimpan banyak nilai dengan array di Go"
 ---
 
 ## General
 
-Array adalah kumpulan nilai bertipe sama dengan jumlah elemen tetap. Array cocok digunakan ketika jumlah data sudah pasti, misalnya 7 hari dalam seminggu atau 32 byte hasil hash SHA-256.
+Kalau ada banyak data yang jenisnya sama, repot juga kalau harus dibuatkan variabel satu per satu. Dengan array, semuanya bisa disimpan dalam satu variabel.
 
-Panjang array adalah bagian dari tipenya. Karena itu, `[3]int` dan `[5]int` adalah dua tipe berbeda dan tidak dapat saling diisi.
+Panjang array di Go sudah pasti dan tidak bisa ditambah. Panjangnya bisa kita tulis sendiri, misalnya `[3]int`, atau pakai `[...]` supaya Go yang menghitung dari jumlah isinya.
 
-Array di Go bersifat value type. Saat array disalin ke variabel lain atau dikirim ke fungsi, seluruh elemennya ikut disalin. Untuk data yang jumlahnya berubah, slice lebih sesuai.
+Setiap isi array punya nomor urut yang disebut indeks, dan mulainya dari 0. Jadi data pertama ada di `[0]`, data kedua di `[1]`, dan seterusnya. Lewat indeks ini kita bisa mengambil atau mengganti isinya. Bagian yang belum diisi akan memakai nilai bawaan, misalnya 0 untuk `int`.
 
 ## Attribute
 
-- **`[n]T`**: Tipe array dengan `n` elemen bertipe `T`.
-- **`[...]T{}`**: Panjang array dihitung compiler dari nilai yang diberikan.
-- **Indeks**: Posisi elemen, dimulai dari 0.
-- **`len()`**: Mengembalikan jumlah elemen.
-- **`range`**: Digunakan untuk menelusuri elemen.
+- `[3]int{}` array dengan panjang 3
+- `[...]int{}` panjangnya dihitung otomatis
+- `array[0]` mengambil data pertama
+- `len()` melihat panjang array
 
 ## Example
 
 ### code snipet 1
 
-Deklarasi array.
+Contoh dari W3Schools, cuma mengisi indeks 1 dan 2.
 
 ```go
 package main
@@ -36,16 +35,14 @@ package main
 import "fmt"
 
 func main() {
-	var angka [3]int
-	buah := [3]string{"apel", "jeruk", "mangga"}
-	fmt.Println(angka) // [0 0 0]
-	fmt.Println(buah)  // [apel jeruk mangga]
+	arr1 := [5]int{1: 10, 2: 40}
+	fmt.Println(arr1)
 }
 ```
 
 ### code snipet 2
 
-Panjang otomatis dan pengisian indeks tertentu.
+Array berisi teks.
 
 ```go
 package main
@@ -53,16 +50,14 @@ package main
 import "fmt"
 
 func main() {
-	a := [...]int{4, 5, 6, 7}
-	b := [5]int{1: 10, 2: 40}
-	fmt.Println(len(a)) // 4
-	fmt.Println(b)      // [0 10 40 0 0]
+	matkul := [3]string{"Algoritma", "Basis Data", "Statistika"}
+	fmt.Println(matkul) // [Algoritma Basis Data Statistika]
 }
 ```
 
 ### code snipet 3
 
-Membaca dan mengubah elemen.
+Mengambil data dari array.
 
 ```go
 package main
@@ -70,15 +65,15 @@ package main
 import "fmt"
 
 func main() {
-	harga := [3]int{10000, 20000, 30000}
-	harga[2] = 35000
-	fmt.Println(harga[0], harga[2]) // 10000 35000
+	nilai := [3]int{75, 80, 90}
+	fmt.Println("Nilai pertama:", nilai[0]) // 75
+	fmt.Println("Nilai ketiga:", nilai[2])  // 90
 }
 ```
 
 ### code snipet 4
 
-Array disalin sebagai nilai dan dapat dibandingkan.
+Mengganti isi array.
 
 ```go
 package main
@@ -86,19 +81,15 @@ package main
 import "fmt"
 
 func main() {
-	asli := [3]int{1, 2, 3}
-	salinan := asli
-	fmt.Println(asli == salinan) // true
-
-	salinan[0] = 99
-	fmt.Println(asli, salinan)   // [1 2 3] [99 2 3]
-	fmt.Println(asli == salinan) // false
+	nilai := [3]int{75, 80, 90}
+	nilai[1] = 85
+	fmt.Println(nilai) // [75 85 90]
 }
 ```
 
 ### code snipet 5
 
-Menelusuri array dua dimensi.
+Array yang baru diisi sebagian dan mengecek panjangnya.
 
 ```go
 package main
@@ -106,55 +97,36 @@ package main
 import "fmt"
 
 func main() {
-	matriks := [2][3]int{
-		{1, 2, 3},
-		{4, 5, 6},
-	}
-	for i, baris := range matriks {
-		fmt.Println("baris", i, baris)
-	}
+	nilai := [5]int{80, 90}
+	fmt.Println(nilai)      // [80 90 0 0 0]
+	fmt.Println(len(nilai)) // 5
 }
-```
-
-Output:
-
-```text
-baris 0 [1 2 3]
-baris 1 [4 5 6]
 ```
 
 ## Security and Privacy
 
-- Go memeriksa batas indeks. Akses di luar batas saat runtime menyebabkan panic, bukan pembacaan memori sembarang.
-- Validasi indeks dari input pengguna karena panic yang tidak ditangani dapat menghentikan program.
-- Untuk membandingkan token atau hash rahasia, gunakan `subtle.ConstantTimeCompare` dari package `crypto/subtle`, bukan `==`.
-- Karena array disalin sebagai nilai, data sensitif di dalamnya dapat memiliki beberapa salinan di memori.
+W3Schools tidak membahas bagian ini. Masalah yang cukup sering terjadi adalah mengambil indeks yang tidak ada. Go akan menghentikan program kalau itu terjadi, jadi angka indeks dari pengguna sebaiknya dicek dulu.
 
 ## Technical Summary
 
-Elemen array tersimpan berurutan di memori. Akses melalui indeks memiliki kompleksitas O(1), sedangkan penyalinan seluruh array O(n). Untuk array besar, mengirim pointer seperti `*[1000]int` atau slice dapat menghindari penyalinan.
+Array cocok untuk data yang jumlahnya sudah pasti. Saat array dimasukkan ke variabel lain, isinya ikut disalin, jadi perubahan di salinan tidak memengaruhi array yang asli. Untuk data yang jumlahnya bisa berubah, lebih enak pakai slice.
 
 ## Spesifications
 
-- Panjang harus berupa konstanta non-negatif yang dapat dinyatakan sebagai `int`.
-- Elemen yang tidak diisi memakai zero value.
-- Indeks konstan di luar batas menghasilkan error kompilasi.
-- Array dapat dibandingkan dengan `==` jika tipe elemennya dapat dibandingkan.
+- Semua isi harus bertipe sama
+- Panjang array tidak bisa berubah
+- Indeks mulai dari 0
+- `[3]int` dan `[5]int` dianggap tipe yang berbeda
 
 ## Compability
 
-| Teknologi | Kompatibilitas | Keterangan |
-| --- | --- | --- |
-| Slice Go | Didukung | `arr[:]` membuat slice yang menunjuk ke array yang sama |
-| Konversi slice ke array | Go 1.20 ke atas | Contohnya `[3]int(s)`, panic jika panjang slice kurang |
-| Map Go | Didukung | Array dapat menjadi key bila elemennya dapat dibandingkan |
-| JSON | Didukung | Diubah menjadi JSON array |
-| `crypto/sha256` | Didukung | `Sum256` mengembalikan `[32]byte` |
-| Array di C | Berbeda | Array C tidak memeriksa batas indeks secara otomatis |
+| Teknologi | Keterangan |
+| --- | --- |
+| Java | Panjang array juga tetap |
+| JavaScript | Array bisa bertambah dan isinya boleh campur |
+| Python | Lebih sering memakai list yang panjangnya bisa berubah |
 
 ## Reference
 
-- MITRE. (n.d.). *CWE-129: Improper validation of array index*. https://cwe.mitre.org/data/definitions/129.html
-- The Go Authors. (n.d.). *Effective Go*. https://go.dev/doc/effective_go
 - The Go Authors. (2026). *The Go programming language specification*. https://go.dev/ref/spec
 - W3Schools. (n.d.). *Go arrays*. https://www.w3schools.com/go/go_arrays.php
