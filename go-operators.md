@@ -5,34 +5,51 @@ group: "Go"
 sorts: 8
 terms: "programing"
 owner: your name
-description: "Penjelasan operator pada bahasa Go, meliputi aritmatika, penugasan, perbandingan, logika, dan bitwise"
+description: "Mengenal operator di Go"
 ---
 
 ## General
 
-Operator adalah simbol untuk melakukan operasi pada satu atau lebih nilai. Nilai yang dioperasikan disebut operand. Pada `a + b`, simbol `+` adalah operator, sedangkan `a` dan `b` adalah operand.
+Operator adalah tanda yang dipakai untuk mengolah nilai. Contoh paling gampang adalah `+` untuk menjumlahkan. Yang dijumlahkan bisa dua angka langsung, variabel dengan angka, atau dua variabel.
 
-Operator Go dapat dikelompokkan menjadi aritmatika, penugasan, perbandingan, logika, dan bitwise. Sebagian besar operasi mengharuskan kedua operand memiliki tipe yang sama.
+Go membagi operator jadi lima kelompok. Aritmatika dipakai untuk hitungan, penugasan untuk mengisi variabel, dan perbandingan untuk membandingkan dua nilai. Lalu ada operator logika untuk menggabungkan kondisi, dan bitwise untuk mengolah angka dalam bentuk biner.
 
-Go sengaja menjaga jumlah operatornya tetap sederhana. Tidak ada operator ternary `?:`, operator pangkat, maupun operator overloading.
+Untuk program sederhana, bitwise agak jarang dipakai. Empat kelompok lainnya hampir selalu ketemu.
 
 ## Attribute
 
 | Kelompok | Operator |
 | --- | --- |
-| Aritmatika | `+` `-` `*` `/` `%` |
-| Penugasan | `=` `+=` `-=` `*=` `/=` `%=` `&=` `\|=` `^=` `<<=` `>>=` `&^=` |
-| Perbandingan | `==` `!=` `<` `<=` `>` `>=` |
-| Logika | `&&` `\|\|` `!` |
-| Bitwise | `&` `\|` `^` `&^` `<<` `>>` |
-| Pernyataan increment dan decrement | `++` `--` |
-| Pointer dan channel | `&` `*` `<-` |
+| Aritmatika | `+`, `-`, `*`, `/`, `%`, `++`, `--` |
+| Penugasan | `=`, `+=`, `-=`, `*=`, `/=` |
+| Perbandingan | `==`, `!=`, `>`, `<`, `>=`, `<=` |
+| Logika | `&&`, `\|\|`, `!` |
+| Bitwise | `&`, `\|`, `^`, `<<`, `>>` |
 
 ## Example
 
 ### code snipet 1
 
-Operator aritmatika.
+Contoh dari W3Schools dengan operator `+`.
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	var (
+		sum1 = 100 + 50
+		sum2 = sum1 + 250
+		sum3 = sum2 + sum2
+	)
+	fmt.Println(sum3)
+}
+```
+
+### code snipet 2
+
+Operator hitungan.
 
 ```go
 package main
@@ -41,35 +58,16 @@ import "fmt"
 
 func main() {
 	a, b := 17, 5
-	fmt.Println(a+b, a-b, a*b)     // 22 12 85
-	fmt.Println(a/b, a%b)          // 3 2
-	fmt.Println(float64(a) / 5)    // 3.4
-}
-```
-
-### code snipet 2
-
-Operator penugasan.
-
-```go
-package main
-
-import "fmt"
-
-func main() {
-	x := 10
-	x += 5 // 15
-	x -= 3 // 12
-	x *= 2 // 24
-	x /= 4 // 6
-	x++    // 7
-	fmt.Println(x) // 7
+	fmt.Println(a - b) // 12
+	fmt.Println(a * b) // 85
+	fmt.Println(a / b) // 3
+	fmt.Println(a % b) // 2
 }
 ```
 
 ### code snipet 3
 
-Operator perbandingan.
+Mengubah isi variabel dengan operator penugasan.
 
 ```go
 package main
@@ -77,16 +75,16 @@ package main
 import "fmt"
 
 func main() {
-	nilai, batas := 78, 75
-	fmt.Println(nilai >= batas)     // true
-	fmt.Println(nilai == batas)     // false
-	fmt.Println("apel" < "mangga")  // true
+	saldo := 100000
+	saldo += 50000
+	saldo -= 30000
+	fmt.Println("Sisa saldo:", saldo) // Sisa saldo: 120000
 }
 ```
 
 ### code snipet 4
 
-Operator logika dan short-circuit.
+Membandingkan dua nilai.
 
 ```go
 package main
@@ -94,19 +92,16 @@ package main
 import "fmt"
 
 func main() {
-	total, jumlah := 100, 0
-	// total/jumlah tidak dievaluasi karena kondisi pertama false
-	if jumlah != 0 && total/jumlah > 10 {
-		fmt.Println("Rata-rata tinggi")
-	} else {
-		fmt.Println("Data tidak memenuhi syarat")
-	}
+	nilai := 78
+	batas := 75
+	fmt.Println(nilai > batas)  // true
+	fmt.Println(nilai == batas) // false
 }
 ```
 
 ### code snipet 5
 
-Operator bitwise.
+Menggabungkan kondisi.
 
 ```go
 package main
@@ -114,54 +109,37 @@ package main
 import "fmt"
 
 func main() {
-	a, b := 12, 10 // biner 1100 dan 1010
-	fmt.Println(a & b)  // 8
-	fmt.Println(a | b)  // 14
-	fmt.Println(a ^ b)  // 6
-	fmt.Println(a &^ b) // 4
-	fmt.Println(a << 1) // 24
+	hadir := 80
+	nilai := 70
+	fmt.Println(hadir >= 75 && nilai >= 75) // false
+	fmt.Println(hadir >= 75 || nilai >= 75) // true
 }
 ```
 
 ## Security and Privacy
 
-- Pembagian integer dengan nol saat runtime menyebabkan panic. Periksa pembagi yang berasal dari input.
-- Operasi `+`, `-`, dan `*` pada integer dapat overflow tanpa error.
-- Jangan membandingkan token, signature, atau hash rahasia dengan `==`. Gunakan `hmac.Equal` atau `subtle.ConstantTimeCompare` untuk mengurangi risiko timing attack.
-- Letakkan pemeriksaan `nil` di sisi kiri `&&`, misalnya `user != nil && user.Aktif`.
+Tidak dibahas di halaman W3Schools. Kalau pembaginya berasal dari input pengguna, cek dulu apakah nilainya nol. Membagi angka bulat dengan nol akan membuat program berhenti.
 
 ## Technical Summary
 
-Pembagian integer memotong hasil ke arah nol, sehingga `-17 / 5` menghasilkan `-3` dan `-17 % 5` menghasilkan `-2`. Operator `++` dan `--` adalah pernyataan, bukan ekspresi, sehingga `y := x++` tidak valid.
-
-Operator `&&` dan `||` bersifat short-circuit. Operand kanan hanya dievaluasi jika diperlukan.
+Pembagian dua `int` menghasilkan `int`, jadi `17 / 5` hasilnya 3 dan angka di belakang koma dibuang. Seperti matematika biasa, perkalian dan pembagian dikerjakan lebih dulu daripada penjumlahan. Pakai tanda kurung kalau urutannya mau diubah.
 
 ## Spesifications
 
-Prioritas operator biner dari yang tertinggi:
-
-| Tingkat | Operator |
-| --- | --- |
-| 5 | `*` `/` `%` `<<` `>>` `&` `&^` |
-| 4 | `+` `-` `\|` `^` |
-| 3 | `==` `!=` `<` `<=` `>` `>=` |
-| 2 | `&&` |
-| 1 | `\|\|` |
-
-Operator dengan tingkat yang sama dievaluasi dari kiri ke kanan. Operator unary memiliki prioritas tertinggi.
+- Dua variabel yang dihitung harus bertipe sama
+- `++` dan `--` hanya bisa ditulis setelah nama variabel
+- Hasil operator perbandingan dan logika adalah `true` atau `false`
 
 ## Compability
 
-| Teknologi | Kompatibilitas | Keterangan |
-| --- | --- | --- |
-| C dan Java | Sebagian besar mirip | `++` di Go tidak dapat menjadi bagian dari ekspresi |
-| JavaScript | Berbeda | Go tidak memiliki `===` dan operator ternary |
-| Python | Berbeda untuk angka negatif | `-17 % 5` bernilai 3 di Python dan -2 di Go |
-| Package `math` | Didukung | Gunakan `math.Pow` untuk perpangkatan `float64` |
-| Fungsi `min` dan `max` | Go 1.21 ke atas | Tersedia sebagai fungsi bawaan |
+| Teknologi | Keterangan |
+| --- | --- |
+| Java dan C | Sebagian besar operatornya sama |
+| JavaScript | Punya `===`, sedangkan Go tidak |
+| Python | Memakai `and`, `or`, `not` untuk logika |
 
 ## Reference
 
-- The Go Authors. (n.d.). *subtle package*. https://pkg.go.dev/crypto/subtle
 - The Go Authors. (2026). *The Go programming language specification*. https://go.dev/ref/spec
 - W3Schools. (n.d.). *Go operators*. https://www.w3schools.com/go/go_operators.php
+- W3Schools. (n.d.). *Go arithmetic operators*. https://www.w3schools.com/go/go_arithmetic_operators.php
