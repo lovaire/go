@@ -5,42 +5,29 @@ group: "Go"
 sorts: 4
 terms: "programing"
 owner: your name
-description: "Penjelasan cara menampilkan output pada bahasa Go menggunakan package fmt"
+description: "Cara menampilkan teks dan nilai di Go"
 ---
 
 ## General
 
-Output adalah cara program menampilkan informasi kepada pengguna atau sistem lain. Di Go, kebutuhan ini umumnya ditangani package `fmt` dari standard library.
+Untuk menampilkan sesuatu ke layar, Go punya tiga fungsi, yaitu `Print()`, `Println()`, dan `Printf()`. Ketiganya ada di package `fmt`, makanya hampir semua contoh kode Go selalu diawali dengan `import "fmt"`.
 
-Tiga fungsi yang paling sering dipakai adalah `Print`, `Println`, dan `Printf`. `Print` menampilkan nilai apa adanya, `Println` menambahkan spasi antar argumen dan baris baru, sedangkan `Printf` menampilkan nilai sesuai format yang ditentukan.
+`Print()` menampilkan nilai apa adanya. Kalau mau pindah baris, kita harus menambahkan `\n` sendiri. `Println()` lebih praktis karena otomatis memberi spasi antar nilai dan pindah baris di akhir.
 
-Package `fmt` juga menyediakan `Sprintf` untuk menghasilkan string dan `Fprintf` untuk menulis ke tujuan lain, misalnya file atau standard error.
+`Printf()` dipakai kalau tampilannya mau diatur. Caranya dengan menaruh kode seperti `%v` untuk nilai atau `%T` untuk tipe datanya, lalu nilainya ditulis di belakang.
 
 ## Attribute
 
-- **`Print`**: Menampilkan argumen tanpa baris baru otomatis.
-- **`Println`**: Menambahkan spasi antar argumen dan baris baru di akhir.
-- **`Printf`**: Menampilkan output memakai formatting verb.
-- **`Sprintf`**: Mengembalikan hasil format sebagai string.
-- **`Fprint`, `Fprintln`, `Fprintf`**: Menulis ke sebuah `io.Writer`.
-
-Formatting verb yang umum:
-
-| Verb | Fungsi |
-| --- | --- |
-| `%v` | Nilai dalam format bawaan |
-| `%T` | Tipe nilai |
-| `%d` | Integer basis 10 |
-| `%f` | Bilangan desimal |
-| `%s` | String |
-| `%q` | String dalam tanda kutip |
-| `%t` | Boolean |
+- `Print()` menampilkan nilai tanpa pindah baris
+- `Println()` menampilkan nilai lalu pindah baris
+- `Printf()` menampilkan nilai sesuai format
+- `%v` nilai, `%T` tipe data, `%d` angka bulat, `%s` teks, `%.2f` desimal dua angka
 
 ## Example
 
 ### code snipet 1
 
-Menggunakan `Print`.
+Contoh dari W3Schools dengan `Println()`.
 
 ```go
 package main
@@ -48,14 +35,14 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Print("Halo ", "Go", "\n") // Halo Go
-	fmt.Print(10, 20, "\n")        // 10 20
+	var i, j string = "Hello", "World"
+	fmt.Println(i, j)
 }
 ```
 
 ### code snipet 2
 
-Menggunakan `Println`.
+Memakai `Print()` dan `\n`.
 
 ```go
 package main
@@ -63,14 +50,14 @@ package main
 import "fmt"
 
 func main() {
-	nama, umur := "Sari", 22
-	fmt.Println("Nama:", nama, "Umur:", umur) // Nama: Sari Umur: 22
+	fmt.Print("Nama: Dimas", "\n")
+	fmt.Print("Kelas: A", "\n")
 }
 ```
 
 ### code snipet 3
 
-Menggunakan `Printf` dengan beberapa verb.
+`Print()` memberi spasi kalau kedua nilainya bukan teks.
 
 ```go
 package main
@@ -78,22 +65,14 @@ package main
 import "fmt"
 
 func main() {
-	produk, harga, tersedia := "Buku", 45000, true
-	fmt.Printf("%s seharga Rp%d, tersedia: %t\n", produk, harga, tersedia)
-	fmt.Printf("Tipe harga: %T\n", harga)
+	tanggal, bulan := 28, 12
+	fmt.Print(tanggal, bulan) // 28 12
 }
-```
-
-Output:
-
-```text
-Buku seharga Rp45000, tersedia: true
-Tipe harga: int
 ```
 
 ### code snipet 4
 
-Mengatur lebar dan presisi.
+Melihat nilai dan tipe data dengan `Printf()`.
 
 ```go
 package main
@@ -101,67 +80,52 @@ package main
 import "fmt"
 
 func main() {
-	fmt.Printf("|%6d|\n", 42)        // |    42|
-	fmt.Printf("|%-6d|\n", 42)       // |42    |
-	fmt.Printf("|%06d|\n", 42)       // |000042|
-	fmt.Printf("|%8.2f|\n", 3.14159) // |    3.14|
+	umur := 20
+	fmt.Printf("Nilai: %v, tipe: %T\n", umur, umur) // Nilai: 20, tipe: int
 }
 ```
 
 ### code snipet 5
 
-Menyimpan hasil format dan menulis ke standard error.
+Membuat kalimat dengan `Printf()`.
 
 ```go
 package main
 
-import (
-	"fmt"
-	"os"
-)
+import "fmt"
 
 func main() {
-	pesan := fmt.Sprintf("Pesanan #%d diproses", 17)
-	fmt.Println(pesan) // Pesanan #17 diproses
-	fmt.Fprintln(os.Stderr, "Peringatan: stok menipis")
+	nama := "Dimas"
+	semester := 3
+	ipk := 3.756
+	fmt.Printf("%s semester %d, IPK %.2f\n", nama, semester, ipk)
+	// Dimas semester 3, IPK 3.76
 }
 ```
 
 ## Security and Privacy
 
-- Jangan menampilkan password, token, atau data pribadi. Output program sering tersimpan di sistem log.
-- Hati-hati mencetak seluruh struct dengan `%v` atau `%+v` karena field sensitif bisa ikut tampil.
-- Gunakan `fmt.Printf("%s", input)`, bukan `fmt.Printf(input)`. Karakter `%` dari input dapat merusak hasil output.
-- Untuk input pengguna di log, `%q` membantu mencegah baris log palsu karena karakter baris baru ikut di-escape.
-- Gunakan `html/template` untuk halaman web. Package `fmt` tidak melakukan escaping HTML.
+Halaman W3Schools tidak membahas bagian ini. Hati-hati waktu menampilkan data untuk mengecek program. Password atau data pribadi bisa ikut muncul di layar atau tersimpan di log.
 
 ## Technical Summary
 
-`Print`, `Println`, dan `Printf` menulis ke standard output dan mengembalikan jumlah byte serta error. `Print` hanya menambahkan spasi di antara dua argumen jika keduanya bukan string, sedangkan `Println` selalu menambahkannya.
-
-Standard output di Go tidak memakai buffer secara bawaan. Untuk output berjumlah besar, `bufio.Writer` dapat mengurangi banyaknya operasi tulis.
+`Println()` cocok untuk tampilan sederhana, sedangkan `Printf()` cocok kalau formatnya perlu rapi. Kalau kode format dan nilainya tidak cocok, hasilnya akan aneh, misalnya `%d` diisi teks.
 
 ## Spesifications
 
-- Package: `fmt`, bagian dari standard library.
-- Tanda tangan fungsi: `func Printf(format string, a ...any) (n int, err error)`.
-- Verb yang tidak cocok dengan tipe menghasilkan teks seperti `%!d(string=halo)`, bukan panic.
-- `go vet` memeriksa kesesuaian verb dan argumen.
-- Fungsi bawaan `print` dan `println` tidak dijamin tetap ada, sehingga `fmt` lebih disarankan.
+- Ketiga fungsi berasal dari package `fmt`
+- `\n` dipakai untuk pindah baris
+- `Printf()` tidak pindah baris otomatis
 
 ## Compability
 
-| Teknologi | Kompatibilitas | Keterangan |
-| --- | --- | --- |
-| `io.Writer` | Didukung | `Fprintf` dapat menulis ke file, buffer, atau respons HTTP |
-| `net/http` | Didukung | `http.ResponseWriter` memenuhi `io.Writer` |
-| `log/slog` | Alternatif, Go 1.21 ke atas | Lebih cocok untuk log terstruktur |
-| `printf` di C | Mirip | Go memiliki `%v` dan `%T`, sedangkan `%n` tidak didukung |
-| Docker dan Kubernetes | Didukung | Standard output dan standard error dapat dibaca sebagai log container |
+| Teknologi | Keterangan |
+| --- | --- |
+| C | `printf` di C mirip dengan `Printf()` |
+| Java | `System.out.println` mirip dengan `Println()` |
+| Python | `print()` otomatis pindah baris seperti `Println()` |
 
 ## Reference
 
-- MITRE. (n.d.). *CWE-532: Insertion of sensitive information into log file*. https://cwe.mitre.org/data/definitions/532.html
-- The Go Authors. (n.d.). *fmt package*. https://pkg.go.dev/fmt
 - W3Schools. (n.d.). *Go output functions*. https://www.w3schools.com/go/go_output.php
 - W3Schools. (n.d.). *Go formatting verbs*. https://www.w3schools.com/go/go_formatting_verbs.php
