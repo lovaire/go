@@ -5,31 +5,30 @@ group: "Go"
 sorts: 2
 terms: "programing"
 owner: your name
-description: "Penjelasan variabel pada bahasa Go, mencakup cara deklarasi, zero value, dan ruang lingkup"
+description: "Cara membuat dan memakai variabel di Go"
 ---
 
 ## General
 
-Variabel adalah tempat menyimpan nilai yang dapat berubah selama program berjalan. Setiap variabel di Go memiliki tipe tetap. Variabel bertipe `int` tidak bisa diisi `string` di kemudian hari.
+Variabel gampangnya adalah wadah buat menyimpan data. Isinya bisa macam-macam, misalnya angka bulat (`int`), angka desimal (`float32`), teks (`string`), atau nilai benar dan salah (`bool`).
 
-Ada dua cara utama membuat variabel. Kata kunci `var` dapat dipakai di dalam maupun di luar fungsi. Bentuk singkat `:=` hanya dapat dipakai di dalam fungsi dan wajib disertai nilai awal.
+Ada dua cara membuat variabel di Go. Yang pertama pakai kata `var`, lalu diikuti nama dan tipenya. Yang kedua pakai tanda `:=`, dan ini lebih singkat karena tipenya ditentukan sendiri oleh Go dari nilai yang kita isi.
 
-Variabel yang tidak diberi nilai awal otomatis berisi zero value sesuai tipenya, misalnya `0` untuk angka, `""` untuk string, dan `false` untuk boolean.
+Bedanya, `var` bisa dipakai di dalam atau di luar fungsi, dan nilainya boleh diisi belakangan. Kalau `:=` cuma bisa dipakai di dalam fungsi dan harus langsung ada nilainya.
+
+Variabel yang belum diisi juga tidak benar-benar kosong. Go memberi nilai bawaan sesuai tipenya, contohnya `0` untuk `int` dan `false` untuk `bool`.
 
 ## Attribute
 
-- **`var`**: Kata kunci deklarasi variabel.
-- **`:=`**: Deklarasi singkat dengan tipe yang disimpulkan dari nilainya.
-- **Tipe**: Jenis data yang boleh disimpan, misalnya `int` atau `string`.
-- **Zero value**: Nilai bawaan ketika variabel tidak diinisialisasi.
-- **`_`**: Blank identifier untuk mengabaikan nilai yang tidak dibutuhkan.
-- **Scope**: Wilayah kode tempat variabel dapat diakses.
+- `var` untuk membuat variabel
+- `:=` untuk membuat variabel dengan cara singkat
+- `int`, `float32`, `string`, `bool` sebagai contoh tipe data
 
 ## Example
 
 ### code snipet 1
 
-Deklarasi dengan `var` dan tipe eksplisit.
+Contoh dari W3Schools, variabel dibuat dulu baru diisi.
 
 ```go
 package main
@@ -37,15 +36,15 @@ package main
 import "fmt"
 
 func main() {
-	var nama string = "Budi"
-	var umur int = 21
-	fmt.Println(nama, umur) // Budi 21
+	var student1 string
+	student1 = "John"
+	fmt.Println(student1)
 }
 ```
 
 ### code snipet 2
 
-Tipe disimpulkan dari nilai.
+Membuat variabel dengan `var` dan `:=`.
 
 ```go
 package main
@@ -53,15 +52,19 @@ package main
 import "fmt"
 
 func main() {
-	var kota = "Bandung"
-	suhu := 24.5
-	fmt.Printf("%T %T\n", kota, suhu) // string float64
+	var nama string = "Rani"
+	var jurusan = "Informatika"
+	semester := 3
+
+	fmt.Println(nama)
+	fmt.Println(jurusan)
+	fmt.Println(semester)
 }
 ```
 
 ### code snipet 3
 
-Beberapa variabel sekaligus dan penukaran nilai.
+Melihat nilai bawaan variabel.
 
 ```go
 package main
@@ -69,38 +72,33 @@ package main
 import "fmt"
 
 func main() {
-	a, b := 1, 2
-	a, b = b, a
-	fmt.Println(a, b) // 2 1
+	var nilai int
+	var lulus bool
 
-	var (
-		judul   = "Go Dasar"
-		halaman = 120
-	)
-	fmt.Println(judul, halaman) // Go Dasar 120
+	fmt.Println(nilai) // 0
+	fmt.Println(lulus) // false
 }
 ```
 
 ### code snipet 4
 
-Zero value.
+Variabel di luar fungsi.
 
 ```go
 package main
 
 import "fmt"
 
+var kampus = "Kampus A"
+
 func main() {
-	var teks string
-	var angka int
-	var aktif bool
-	fmt.Printf("%q %d %t\n", teks, angka, aktif) // "" 0 false
+	fmt.Println(kampus)
 }
 ```
 
 ### code snipet 5
 
-Ruang lingkup dan shadowing.
+Membuat dua variabel sekaligus.
 
 ```go
 package main
@@ -108,45 +106,38 @@ package main
 import "fmt"
 
 func main() {
-	x := 10
-	if true {
-		x := 20 // variabel baru, bukan mengubah x di luar
-		fmt.Println("di dalam blok:", x) // 20
-	}
-	fmt.Println("di luar blok:", x) // 10
+	var panjang, lebar int = 8, 5
+	luas := panjang * lebar
+
+	fmt.Println("Luas:", luas) // Luas: 40
 }
 ```
 
 ## Security and Privacy
 
-- Jangan menyimpan kredensial langsung sebagai nilai variabel di kode. Ambil dari environment variable atau secret manager.
-- Variabel yang diakses beberapa goroutine secara bersamaan dapat menimbulkan data race. Gunakan `sync.Mutex` atau channel, lalu uji dengan `go test -race`.
-- Shadowing pada variabel `err` dapat membuat kesalahan tidak tertangani.
-- Zero value mencegah pembacaan memori yang belum diinisialisasi. Namun nilai bawaan seperti `0` atau `false` tetap perlu divalidasi bila bermakna khusus.
+Bagian ini tidak ada di halaman W3Schools. Secara umum, data rahasia seperti password sebaiknya tidak ditulis langsung sebagai isi variabel, karena akan ikut tersimpan di file kode.
 
 ## Technical Summary
 
-Go bersifat statically typed, sehingga ketidakcocokan tipe ditemukan saat kompilasi. Variabel lokal yang dideklarasikan tetapi tidak dipakai menyebabkan error kompilasi. Penempatan variabel di stack atau heap ditentukan compiler melalui escape analysis, bukan oleh programmer.
+Tipe variabel tidak bisa berubah setelah dibuat. Variabel yang awalnya `int` tidak bisa diisi teks. Selain itu, variabel di dalam fungsi yang sudah dibuat tapi tidak dipakai akan membuat program gagal dikompilasi.
 
 ## Spesifications
 
-- Nama variabel diawali huruf atau garis bawah, lalu dapat diikuti huruf, angka, atau garis bawah.
-- Nama bersifat case-sensitive dan tidak boleh memakai kata kunci Go.
-- Nama tingkat package yang diawali huruf kapital dapat diakses dari package lain.
-- Operator `:=` harus memperkenalkan minimal satu variabel baru di sisi kiri, tidak termasuk `_`.
+- Pada `var`, tipe atau nilainya harus ditulis, boleh juga dua-duanya
+- Tanda `:=` wajib langsung diberi nilai
+- Nama variabel tidak boleh diawali angka
+- Huruf besar dan kecil dianggap berbeda
 
 ## Compability
 
-| Teknologi | Kompatibilitas | Keterangan |
-| --- | --- | --- |
-| Go 1.22 ke atas | Perilaku loop berubah | Variabel loop `for` dibuat baru di setiap iterasi, sesuai versi pada `go.mod` |
-| `encoding/json` | Didukung | Hanya field struct yang diawali huruf kapital yang diproses |
-| Environment variable | Didukung | `os.Getenv` selalu mengembalikan `string` |
-| C melalui cgo | Perlu konversi | `C.int` dan `int` adalah tipe berbeda |
-| JavaScript dan Python | Berbeda konsep | Tipe variabel di kedua bahasa dapat berubah saat runtime |
+| Teknologi | Keterangan |
+| --- | --- |
+| Java | Sama-sama punya tipe tetap, tapi di Java tipenya ditulis sebelum nama |
+| Python | Tidak perlu `var`, dan isi variabelnya boleh ganti tipe |
+| JavaScript | Memakai `let`, `const`, atau `var` |
 
 ## Reference
 
-- The Go Authors. (n.d.). *Effective Go*. https://go.dev/doc/effective_go
 - The Go Authors. (2026). *The Go programming language specification*. https://go.dev/ref/spec
 - W3Schools. (n.d.). *Go variables*. https://www.w3schools.com/go/go_variables.php
+- W3Schools. (n.d.). *Go variable naming rules*. https://www.w3schools.com/go/go_variable_naming_rules.php
